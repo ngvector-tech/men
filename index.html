@@ -124,7 +124,6 @@
             margin-bottom: 20px;
         }
 
-        /* Grid adaptable para los botones */
         .botones-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -133,7 +132,6 @@
             margin-bottom: 20px;
         }
 
-        /* Botones del menú (Cuadrados con imagen) */
         .btn-menu {
             display: flex;
             flex-direction: column;
@@ -159,7 +157,6 @@
 
         .btn-menu:active { transform: scale(0.96); }
 
-        /* Imagen dentro del botón */
         .btn-menu img {
             width: 75%;
             height: 75%;
@@ -167,14 +164,12 @@
             margin-bottom: 2px;
         }
 
-        /* Texto dentro del botón */
         .btn-menu span {
             display: block;
             width: 100%;
             word-wrap: break-word;
         }
 
-        /* Colores de los botones (ajustados a oscuro suave) */
         .btn-material { background-color: #2d3b4e; }
         .btn-material:hover { background-color: #37485f; }
         .btn-partes { background-color: #b85d19; }
@@ -182,7 +177,6 @@
         .btn-ot { background-color: #216694; }
         .btn-ot:hover { background-color: #297bb0; }
 
-        /* Botón cerrar sesión */
         .btn-logout {
             display: block; 
             margin-top: 10px;
@@ -202,7 +196,6 @@
             color: #e6edf3;
         }
 
-        /* Responsive */
         @media (max-width: 480px) {
             .login-container { padding: 30px 20px; }
             .login-container .logo-men { font-size: 36px; }
@@ -248,7 +241,6 @@
         <div class="logo-men">MEN</div>
 
         <div class="botones-grid">
-            <!-- Asegúrate de tener estas imágenes en la carpeta img/ -->
             <a href="Pedidos%20desde%20obra/index.html" class="btn-menu btn-material">
                 <img src="img/material.png" alt="Material">
                 <span>Material</span>
@@ -270,4 +262,110 @@
             </a>
             
             <a href="trazados/index.html" class="btn-menu btn-ot">
-                <img src="img
+                <img src="img/trazados.png" alt="Trazados">
+                <span>Trazados y calculos</span>
+            </a>
+            
+            <a href="consulta/consulta.html" class="btn-menu btn-ot">
+                <img src="img/consultas.png" alt="Consultas">
+                <span>Consultas</span>
+            </a>
+        </div>
+
+        <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+
+    <script>
+        // ============================================================
+        // CONFIG SUPABASE
+        // ============================================================
+        const SUPABASE_URL = 'https://qjyyvobhzybugiqlmdyp.supabase.co';
+        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqeXl2b2JoenlidWdpcWxtZHlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNTg4NzksImV4cCI6MjEwMzkzNDg3OX0.Q4o304kJyQZmY3kkk-WwawpOMMj3f8a7Vg54iO9FEg0";
+
+        let _supabase = null;
+        try { _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
+        catch (e) { console.error("Error Supabase:", e); }
+
+        // ============================================================
+        // VALIDACIÓN CONTRA SUPABASE (RPC validar_acceso)
+        // ============================================================
+        async function verificarPassword() {
+            const input = document.getElementById('password-input');
+            const error = document.getElementById('error-msg');
+            const btn   = document.getElementById('btn-login');
+            const password = input.value.trim();
+
+            if (!password) {
+                error.textContent = 'Introduce la contraseña.';
+                error.style.display = 'block';
+                input.focus();
+                return;
+            }
+
+            if (!_supabase) {
+                error.textContent = 'Error de conexión. Revisa tu red.';
+                error.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Comprobando...';
+            error.style.display = 'none';
+
+            try {
+                const { data, error: err } = await _supabase.rpc('validar_acceso', {
+                    p_pass: password
+                });
+
+                if (err) {
+                    console.error('Error Supabase:', err);
+                    error.textContent = 'Error de conexión. Inténtalo de nuevo.';
+                    error.style.display = 'block';
+                    return;
+                }
+
+                if (data === true) {
+                    document.getElementById('login-panel').style.display = 'none';
+                    document.getElementById('menu-principal').style.display = 'block';
+                    error.style.display = 'none';
+                    input.value = '';
+                    document.querySelector('.btn-menu')?.focus();
+                    history.replaceState({ logged: true }, '', location.href);
+                } else {
+                    error.textContent = 'Contraseña incorrecta. Inténtalo de nuevo.';
+                    error.style.display = 'block';
+                    input.value = '';
+                    input.focus();
+                    input.style.borderColor = '#ff6b6b';
+                    setTimeout(() => { input.style.borderColor = '#364150'; }, 500);
+                }
+            } catch (e) {
+                console.error('Excepción al validar:', e);
+                error.textContent = 'Error inesperado. Inténtalo de nuevo.';
+                error.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Entrar';
+            }
+        }
+
+        document.getElementById('btn-login').addEventListener('click', verificarPassword);
+        document.getElementById('password-input').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') verificarPassword();
+        });
+
+        function cerrarSesion() {
+            document.getElementById('menu-principal').style.display = 'none';
+            document.getElementById('login-panel').style.display = 'block';
+            document.getElementById('password-input').value = '';
+            document.getElementById('password-input').focus();
+            document.getElementById('error-msg').style.display = 'none';
+        }
+
+        window.onload = function() {
+            document.getElementById('password-input').focus();
+        };
+    </script>
+
+</body>
+</html>
