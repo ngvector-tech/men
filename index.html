@@ -11,8 +11,8 @@
         body {
             margin: 0;
             padding: 20px;
-            background-color: #f4f7f6;
-            color: #333;
+            background-color: #161b22;
+            color: #e6edf3;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -20,19 +20,20 @@
             min-height: 100vh;
         }
         
-        /* --- ESTILOS DEL LOGIN (Mantenidos) --- */
+        /* --- ESTILOS DEL LOGIN (Tema oscuro suave) --- */
         .login-container {
-            background: white;
+            background: #212832;
+            border: 1px solid #303946;
             padding: 40px 30px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
             width: 100%;
             max-width: 320px;
             text-align: center;
         }
 
         .logo-men {
-            color: #2980b9;
+            color: #4ea1e8;
             font-size: 42px;
             font-weight: bold;
             margin-bottom: 30px;
@@ -40,11 +41,11 @@
         }
 
         .login-container h2 {
-            color: #333;
+            color: #f0f6fc;
             margin-bottom: 10px;
         }
         .login-container p {
-            color: #666;
+            color: #9ba7b4;
             font-size: 14px;
             margin-bottom: 20px;
         }
@@ -56,20 +57,26 @@
             display: block;
             font-weight: bold;
             font-size: 14px;
-            color: #555;
+            color: #c9d1d9;
             margin-bottom: 5px;
         }
         .input-group input {
             width: 100%;
             padding: 12px;
-            border: 2px solid #ddd;
+            background-color: #181e26;
+            color: #f0f6fc;
+            border: 2px solid #364150;
             border-radius: 6px;
             font-size: 16px;
-            transition: border-color 0.3s;
+            transition: border-color 0.3s, background-color 0.3s;
             box-sizing: border-box;
         }
+        .input-group input::placeholder {
+            color: #768390;
+        }
         .input-group input:focus {
-            border-color: #2980b9;
+            border-color: #4ea1e8;
+            background-color: #1b222c;
             outline: none;
         }
         .btn-login {
@@ -84,17 +91,17 @@
             cursor: pointer;
             transition: background-color 0.3s;
         }
-        .btn-login:hover { background-color: #1f6391; }
-        .btn-login:disabled { background-color: #9bb8d1; cursor: wait; }
+        .btn-login:hover { background-color: #3498db; }
+        .btn-login:disabled { background-color: #3b556b; color: #b8c4cf; cursor: wait; }
         .error-msg {
-            color: #e74c3c;
+            color: #ff6b6b;
             font-size: 14px;
             margin-top: 10px;
             display: none;
         }
         .lock-icon {
             font-size: 48px;
-            color: #2980b9;
+            color: #4ea1e8;
             margin-bottom: 15px;
         }
 
@@ -102,12 +109,13 @@
         #menu-principal { display: none; }
 
         .menu-container {
-            background: white;
+            background: #212832;
+            border: 1px solid #303946;
             padding: 25px 20px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
             width: 100%;
-            max-width: 750px; /* Más ancho para que quepan las columnas de cuadrados */
+            max-width: 750px;
             text-align: center;
         }
 
@@ -134,16 +142,16 @@
             width: 100%;
             aspect-ratio: 1 / 1;
             padding: 6px;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 8px;
             font-size: 9px;
             font-weight: bold;
             text-transform: uppercase;
-            color: white;
+            color: #f8fafc;
             text-decoration: none;
             cursor: pointer;
             transition: transform 0.1s, background-color 0.2s, box-shadow 0.2s;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
             text-align: center;
             line-height: 1.1;
             overflow: hidden;
@@ -166,31 +174,32 @@
             word-wrap: break-word;
         }
 
-        /* Colores de los botones */
-        .btn-material { background-color: #34495e; }
-        .btn-material:hover { background-color: #2c3e50; }
-        .btn-partes { background-color: #e67e22; }
-        .btn-partes:hover { background-color: #d35400; }
-        .btn-ot { background-color: #2980b9; }
-        .btn-ot:hover { background-color: #1f6391; }
+        /* Colores de los botones (ajustados a oscuro suave) */
+        .btn-material { background-color: #2d3b4e; }
+        .btn-material:hover { background-color: #37485f; }
+        .btn-partes { background-color: #b85d19; }
+        .btn-partes:hover { background-color: #cf6a1e; }
+        .btn-ot { background-color: #216694; }
+        .btn-ot:hover { background-color: #297bb0; }
 
         /* Botón cerrar sesión */
         .btn-logout {
             display: block; 
             margin-top: 10px;
             padding: 10px;
-            background: none;
-            border: 1px solid #ccc;
+            background: #1b2129;
+            border: 1px solid #364150;
             border-radius: 6px;
-            color: #777;
+            color: #9ba7b4;
             font-size: 10px;
             cursor: pointer;
             transition: all 0.3s;
             width: 100%;
         }
         .btn-logout:hover {
-            background: #f0f0f0;
-            border-color: #999;
+            background: #27303c;
+            border-color: #4b596d;
+            color: #e6edf3;
         }
 
         /* Responsive */
@@ -231,7 +240,7 @@
         </div>
         <button class="btn-login" id="btn-login">Entrar</button>
         <div id="error-msg" class="error-msg">Contraseña incorrecta. Inténtalo de nuevo.</div>
-        <p style="margin-top: 20px; font-size: 12px; color: #aaa;">Sistema protegido • MEN</p>
+        <p style="margin-top: 20px; font-size: 12px; color: #768390;">Sistema protegido • MEN</p>
     </div>
 
     <!-- MENÚ PRINCIPAL (oculto inicialmente) -->
@@ -261,117 +270,4 @@
             </a>
             
             <a href="trazados/index.html" class="btn-menu btn-ot">
-                <img src="img/trazados.png" alt="Trazados">
-                <span>Trazados y calculos</span>
-            </a>
-            
-            <a href="consulta/consulta.html" class="btn-menu btn-ot">
-                <img src="img/consultas.png" alt="Consultas">
-                <span>Consultas</span>
-            </a>
-        </div>
-
-        <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
-    </div>
-
-    <script>
-        // ============================================================
-        // CONFIG SUPABASE
-        // ============================================================
-        const SUPABASE_URL = 'https://qjyyvobhzybugiqlmdyp.supabase.co';
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqeXl2b2JoenlidWdpcWxtZHlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNTg4NzksImV4cCI6MjEwMzkzNDg3OX0.Q4o304kJyQZmY3kkk-WwawpOMMj3f8a7Vg54iO9FEg0";
-
-        let _supabase = null;
-        try { _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
-        catch (e) { console.error("Error Supabase:", e); }
-
-        // ============================================================
-        // VALIDACIÓN CONTRA SUPABASE (RPC validar_acceso)
-        // ============================================================
-        async function verificarPassword() {
-            const input = document.getElementById('password-input');
-            const error = document.getElementById('error-msg');
-            const btn   = document.getElementById('btn-login');
-            const password = input.value.trim();
-
-            if (!password) {
-                error.textContent = 'Introduce la contraseña.';
-                error.style.display = 'block';
-                input.focus();
-                return;
-            }
-
-            if (!_supabase) {
-                error.textContent = 'Error de conexión. Revisa tu red.';
-                error.style.display = 'block';
-                return;
-            }
-
-            // Bloquear botón mientras se valida
-            btn.disabled = true;
-            btn.textContent = 'Comprobando...';
-            error.style.display = 'none';
-
-            try {
-                const { data, error: err } = await _supabase.rpc('validar_acceso', {
-                    p_pass: password
-                });
-
-                if (err) {
-                    console.error('Error Supabase:', err);
-                    error.textContent = 'Error de conexión. Inténtalo de nuevo.';
-                    error.style.display = 'block';
-                    return;
-                }
-
-                if (data === true) {
-                    // ✅ Contraseña correcta → mostrar menú
-                    document.getElementById('login-panel').style.display = 'none';
-                    document.getElementById('menu-principal').style.display = 'block';
-                    error.style.display = 'none';
-                    input.value = '';
-                    document.querySelector('.btn-menu')?.focus();
-
-                    // 👇 Reemplaza la entrada del login en el historial por la del menú
-                    history.replaceState({ logged: true }, '', location.href);
-                } else {
-                    // ❌ Contraseña incorrecta
-                    error.textContent = 'Contraseña incorrecta. Inténtalo de nuevo.';
-                    error.style.display = 'block';
-                    input.value = '';
-                    input.focus();
-                    input.style.borderColor = '#e74c3c';
-                    setTimeout(() => { input.style.borderColor = '#ddd'; }, 500);
-                }
-            } catch (e) {
-                console.error('Excepción al validar:', e);
-                error.textContent = 'Error inesperado. Inténtalo de nuevo.';
-                error.style.display = 'block';
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Entrar';
-            }
-        }
-
-        // Eventos
-        document.getElementById('btn-login').addEventListener('click', verificarPassword);
-        document.getElementById('password-input').addEventListener('keyup', function(event) {
-            if (event.key === 'Enter') verificarPassword();
-        });
-
-        function cerrarSesion() {
-            document.getElementById('menu-principal').style.display = 'none';
-            document.getElementById('login-panel').style.display = 'block';
-            document.getElementById('password-input').value = '';
-            document.getElementById('password-input').focus();
-            document.getElementById('error-msg').style.display = 'none';
-        }
-
-        // Al cargar la página, enfocar el campo de contraseña
-        window.onload = function() {
-            document.getElementById('password-input').focus();
-        };
-    </script>
-
-</body>
-</html>
+                <img src="img
